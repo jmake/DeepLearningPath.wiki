@@ -1,3 +1,6 @@
+
+
+
 TensorFlow is an open-source machine learning framework developed by Google. It allows users to build and train neural networks for various applications, including deep learning, natural language processing, and computer vision.
 
 ## Minimization operations 
@@ -96,9 +99,9 @@ It is used a simple dataset and optimize the parameters (weights and bias) to mi
 
 ### Problem Setup:
 We have a linear relationship:  
-$$
-y = wx + b
-$$
+
+$$y = wx + b$$
+
 Our goal is to learn the parameters $w$ (weight) and $b$ (bias) by minimizing the **MSE** between the predicted and actual values.
 
 ### Example Code:
@@ -148,9 +151,11 @@ print(f"Final parameters - w: {w.numpy()}, b: {b.numpy()}")
 1. **Model**: The linear regression model is $y = wx + b$.
 
 2. **MSE Loss**: The loss function is the mean of squared differences between the predicted and actual values:
-   $$
-   \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_{\text{true}, i} - y_{\text{pred}, i})^2
-   $$
+
+$$
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_{\text{true}, i} - y_{\text{pred}, i})^2
+$$
+
 3. **Optimizer**: We're using Stochastic Gradient Descent (SGD) with a learning rate of 0.01.
 
 4. **Training**: The parameters $w$ and $b$ are updated iteratively to minimize the loss.
