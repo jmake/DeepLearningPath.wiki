@@ -1,5 +1,3 @@
-# Keras
-
 ### The simplest neural network is a single-layer perceptron. 
 It consists of:
 
