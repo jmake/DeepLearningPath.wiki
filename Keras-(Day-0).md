@@ -35,7 +35,58 @@ This does the following:
 
 ### Equivalent Manual Implementation
 
-In the manual implementation I provided, we did the following:
+In the manual implementation 
+
+```
+import tensorflow as tf
+import numpy as np
+
+# Sample data: input features and target output
+x_train = np.array([[0.0], [1.0], [2.0], [3.0]], dtype=np.float32)  # Input data
+y_train = np.array([[0.0], [0.5], [0.75], [1.0]], dtype=np.float32)  # Target output
+
+# Initialize variables for weight (w) and bias (b)
+w = tf.Variable(tf.random.normal([1]), dtype=tf.float32)
+b = tf.Variable(tf.random.normal([1]), dtype=tf.float32)
+
+# Define the custom activation function (Sigmoid)
+def sigmoid(z):
+    return 1 / (1 + tf.exp(-z))
+
+# Define the custom loss function
+def custom_loss(y_true, y_pred):
+    return tf.reduce_mean(tf.square(y_true - y_pred))
+
+# Use Gradient Descent optimizer
+optimizer = tf.optimizers.Adam(learning_rate=0.01)
+
+# Training loop
+for step in range(1000):
+    with tf.GradientTape() as tape:
+        # Calculate the weighted sum
+        z = tf.matmul(x_train, tf.reshape(w, [1, 1])) + b
+        # Apply the sigmoid activation function
+        y_pred = sigmoid(z)
+        
+        # Calculate the loss
+        loss = custom_loss(y_train, y_pred)
+    
+    # Compute the gradients of loss with respect to w and b
+    gradients = tape.gradient(loss, [w, b])
+    
+    # Apply the gradients to update w and b
+    optimizer.apply_gradients(zip(gradients, [w, b]))
+    
+    if step % 100 == 0:
+        print(f"Step {step}, Loss: {loss.numpy()}, w: {w.numpy()}, b: {b.numpy()}")
+
+# Final results
+print(f"Final parameters - w: {w.numpy()}, b: {b.numpy()}")
+```
+
+
+
+we did the following:
 
 1. **Weighted Sum Calculation**: We explicitly calculated \( z \) using:
 
