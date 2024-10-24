@@ -1,6 +1,6 @@
 TensorFlow is an open-source machine learning framework developed by Google. It allows users to build and train neural networks for various applications, including deep learning, natural language processing, and computer vision.
 
-## minimization operations 
+## Minimization operations 
 They are typically used in optimization problems, particularly for training machine learning models. Some common minimization operations include:
 
 1. **Gradient Descent**:
@@ -90,5 +90,71 @@ After running this code, the value of `x` will converge towards a value that min
 
 
 ## Example 2
+
+Here is an example of implementing **Mean Squared Error (MSE)** for **Linear Regression** . 
+It is used a simple dataset and optimize the parameters (weights and bias) to minimize the MSE.
+
+### Problem Setup:
+We have a linear relationship:  
+$$
+y = wx + b
+$$
+Our goal is to learn the parameters $w$ (weight) and $b$ (bias) by minimizing the **MSE** between the predicted and actual values.
+
+### Example Code:
+
+```python
+import tensorflow as tf
+
+# Sample data: input (x) and actual output (y_true)
+x_train = tf.constant([1.0, 2.0, 3.0, 4.0], dtype=tf.float32)
+y_true = tf.constant([2.0, 4.0, 6.0, 8.0], dtype=tf.float32)  # Actual outputs (linear relationship)
+
+# Initialize variables for weight (w) and bias (b)
+w = tf.Variable(0.0)
+b = tf.Variable(0.0)
+
+# Define the linear regression model: y_pred = w * x + b
+def linear_model(x):
+    return w * x + b
+
+# Define the Mean Squared Error (MSE) loss function
+def mse_loss():
+    y_pred = linear_model(x_train)
+    return tf.reduce_mean(tf.square(y_true - y_pred))
+
+# Use Gradient Descent optimizer
+optimizer = tf.optimizers.SGD(learning_rate=0.01)
+
+# Train the model
+for step in range(1000):
+    with tf.GradientTape() as tape:
+        loss = mse_loss()
+    
+    # Compute the gradients of loss with respect to w and b
+    gradients = tape.gradient(loss, [w, b])
+    
+    # Apply the gradients to update w and b
+    optimizer.apply_gradients(zip(gradients, [w, b]))
+    
+    if step % 100 == 0:
+        print(f"Step {step}, Loss: {loss.numpy()}, w: {w.numpy()}, b: {b.numpy()}")
+
+# Final results
+print(f"Final parameters - w: {w.numpy()}, b: {b.numpy()}")
+```
+
+### Key Points:
+1. **Model**: The linear regression model is $y = wx + b$.
+
+2. **MSE Loss**: The loss function is the mean of squared differences between the predicted and actual values:
+   $$
+   \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_{\text{true}, i} - y_{\text{pred}, i})^2
+   $$
+3. **Optimizer**: We're using Stochastic Gradient Descent (SGD) with a learning rate of 0.01.
+
+4. **Training**: The parameters $w$ and $b$ are updated iteratively to minimize the loss.
+
+
 
 
