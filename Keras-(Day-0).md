@@ -106,6 +106,16 @@ we did the following:
    loss = custom_loss(y_train, y_pred)
    ```
 
+4. **Applying gradients**: The idea is to move the parameters in the direction that reduces the loss.
+
+   ```python
+   optimizer.apply_gradients(zip(gradients, [w, b]))
+   ```
+
+
+
+
+
 ### Example of Using Keras
 
 Here’s how you can implement the same logic using Keras with `Sequential`:
