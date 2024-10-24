@@ -153,4 +153,62 @@ print(f"Final parameters - w: {w.numpy()}, b: {b.numpy()}")
 
 5. **Optimization**: The model parameters \( w \) and \( b \) are updated using the **Adam optimizer** based on the computed gradients.
 
+6. **Gradient Calculation**: Using `tf.GradientTape`, you compute the gradients of the loss function with respect to the model parameters. This tells you how much each parameter contributed to the loss.
+  
+7. **Parameter Update**: The optimizer uses these gradients to update the parameters (`w` and `b`) in a way that aims to minimize the loss function. This process is repeated iteratively during training until convergence or until a specified number of epochs is reached.
+
+
+
+## 
+
+The two-step process—computing gradients and applying updates—is the essence of training a neural network and is repeated for many iterations across batches of training data.
+
+
+### 1. **Compute the Gradients of Loss**
+
+```python
+gradients = tape.gradient(loss, [w, b])
+```
+
+- **`tape`**: In TensorFlow, `tf.GradientTape` is used to record operations for automatic differentiation. This means that TensorFlow will keep track of the operations you perform on the variables (in this case, the weights `w` and bias `b`) to compute gradients during the forward pass.
+
+- **`loss`**: This is the computed value of the loss function, which quantifies how well the model's predictions match the true labels. The loss is a scalar value that we want to minimize during training.
+
+- **`[w, b]`**: This is a list of the model parameters (the weights and biases) for which we want to compute gradients. The `tape.gradient` function will compute the partial derivatives of the loss with respect to each of these parameters.
+
+#### What Happens Internally?
+
+- TensorFlow uses the chain rule of calculus to compute gradients. When you call `tape.gradient(loss, [w, b])`, it calculates the following:
+  - \(\frac{\partial \text{loss}}{\partial w}\): The gradient of the loss with respect to each weight \( w_i \).
+  - \(\frac{\partial \text{loss}}{\partial b}\): The gradient of the loss with respect to the bias \( b \).
+
+- The resulting `gradients` will be a list containing these gradients, corresponding to the order of the parameters provided.
+
+### 2. **Apply the Gradients to Update `w` and `b`**
+
+```python
+optimizer.apply_gradients(zip(gradients, [w, b]))
+```
+
+- **`optimizer`**: This is an instance of an optimizer class (like Adam, SGD, etc.) that manages the update of parameters based on their gradients. Optimizers use different strategies to adjust the parameters to minimize the loss.
+
+- **`apply_gradients`**: This method updates the model parameters using the computed gradients. The idea is to move the parameters in the direction that reduces the loss.
+
+#### The `zip(gradients, [w, b])`
+
+- The `zip` function pairs each gradient with its corresponding parameter. For example:
+  - If `gradients` contains \([\frac{\partial \text{loss}}{\partial w}, \frac{\partial \text{loss}}{\partial b}]\), then `zip(gradients, [w, b])` will create pairs like:
+    - \((\frac{\partial \text{loss}}{\partial w}, w)\)
+    - \((\frac{\partial \text{loss}}{\partial b}, b)\)
+
+#### How the Update Works
+
+1. **Learning Rate**: Each optimizer has a learning rate, which is a hyperparameter that determines how large a step to take in the parameter space during each update. A smaller learning rate might lead to more stable convergence but can take longer to converge, while a larger learning rate might speed up training but risk overshooting the minimum.
+
+2. **Gradient Descent**: The optimizer uses the gradients to update the parameters:
+   - For each parameter \( \theta \) (where \( \theta \) can be \( w \) or \( b \)):
+     \[
+     \theta_{\text{new}} = \theta_{\text{old}} - \text{learning rate} \times \frac{\partial \text{loss}}{\partial \theta}
+     \]
+   - This effectively moves each parameter in the direction that reduces the loss.
 
