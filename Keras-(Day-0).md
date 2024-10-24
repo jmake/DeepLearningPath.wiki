@@ -25,9 +25,43 @@ This defines how a neuron processes inputs to produce an output. The activation 
 ![image](https://github.com/user-attachments/assets/f0f8a22a-a2b0-424b-9b9a-2001c1a9fb02)
 
 
+## Activation function 
+
+In neural networks, the sigmoid activation function is often used in the output layer for binary classification tasks because it provides an output that can be interpreted as a probability. However, it is less commonly used in hidden layers due to issues like vanishing gradients, where gradients become very small, making it difficult for the network to learn. For hidden layers, activation functions like ReLU (Rectified Linear Unit) are typically preferred.
 
 
-## The simplest neural network is a single-layer perceptron. 
+The **Sigmoid activation function** is a widely used activation function in neural networks, especially in binary classification problems. It transforms the input to a value between 0 and 1, making it suitable for models where the output can be interpreted as a probability.
+
+### Mathematical Definition
+
+The sigmoid function is defined as:
+
+\[
+f(z) = \frac{1}{1 + e^{-z}}
+\]
+
+Where:
+- \( z \) is the input to the function (i.e., the weighted sum \( z = \sum_i w_i \cdot x_i + b \)).
+- \( e \) is the base of the natural logarithm (approximately equal to 2.71828).
+
+### Properties of the Sigmoid Function
+
+1. **Output Range**: The output is between 0 and 1. As \( z \) approaches positive infinity, \( f(z) \) approaches 1; as \( z \) approaches negative infinity, \( f(z) \) approaches 0.
+
+2. **S-shaped Curve**: The function has an S-shaped curve (sigmoidal shape), which allows it to model non-linear relationships.
+
+3. **Derivative**: The derivative of the sigmoid function is useful for backpropagation in neural networks. It is given by:
+
+\[
+f'(z) = f(z) \cdot (1 - f(z))
+\]
+
+This means that if you know the output of the sigmoid function, you can easily compute the derivative.
+
+
+
+## Single-layer perceptron
+The simplest neural network is a single-layer perceptron. 
 It consists of:
 
 * Input layer: Receives the input features.
