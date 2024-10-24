@@ -161,5 +161,101 @@ $$
 4. **Training**: The parameters $w$ and $b$ are updated iteratively to minimize the loss.
 
 
+## Example 3
 
+Got it! You want to **fit a curve** using the **Fourier transform parameters** instead of a linear model. In this case, the goal is to learn the **Fourier series coefficients** (such as the amplitudes and phases of the sine and cosine components) to match the original signal. Essentially, we are learning the parameters of the Fourier series directly to best approximate the input data.
+
+### Fourier Series Overview:
+A signal can be approximated as a sum of sines and cosines with different frequencies, amplitudes, and phases. The general form of a Fourier series for a periodic function is:
+
+$$
+f(x) = a_0 + \sum_{n=1}^{N} [a_n \cos(n x) + b_n \sin(n x)]
+$$
+
+Where:
+- \( $a_0$ \) is the constant (DC offset).
+- \( $a_n$ \) and \( $b_n$ \) are the Fourier coefficients for cosine and sine terms at frequency \( $n$ \).
+- \( $N$ \) is the number of terms (harmonics) you wish to consider.
+
+The objective is to find the best values for \( $a_0$ \), \( $a_n$ \), and \( $b_n$ \) to minimize the difference between the predicted signal and the original data using an **FFT-based loss function**.
+
+### Example: Curve Fitting with Fourier Coefficients
+
+Here's how to perform curve fitting by optimizing the Fourier series parameters:
+
+```python
+import tensorflow as tf
+import numpy as np
+
+# Sample time-domain data (e.g., a noisy sine wave)
+x_train = np.linspace(0, 2 * np.pi, 100)
+y_train = np.sin(x_train) + 0.1 * np.random.normal(size=x_train.shape)  # Sine wave with some noise
+
+# Fourier series parameters to learn (number of harmonics)
+N = 10  # Number of Fourier terms (harmonics)
+
+# Initialize Fourier coefficients a_n (cosine terms) and b_n (sine terms)
+a0 = tf.Variable(0.0, dtype=tf.float32)  # Constant offset (DC component)
+an = tf.Variable(tf.random.normal([N]), dtype=tf.float32)  # Cosine coefficients
+bn = tf.Variable(tf.random.normal([N]), dtype=tf.float32)  # Sine coefficients
+
+# Define the Fourier series model
+def fourier_series(x):
+    result = a0
+    for n in range(1, N + 1):
+        result += an[n - 1] * tf.cos(n * x) + bn[n - 1] * tf.sin(n * x)
+    return result
+
+# Define the custom FFT-based loss function
+def fft_loss():
+    # Compute the predicted output using the Fourier series model
+    y_pred = fourier_series(x_train_tensor)
+    
+    # Compute the FFT of both the predicted and actual outputs
+    y_pred_fft = tf.signal.fft(tf.cast(y_pred, tf.complex64))
+    y_train_fft = tf.signal.fft(tf.cast(y_train_tensor, tf.complex64))
+    
+    # Minimize the difference in the frequency domain (real part comparison)
+    fft_loss_value = tf.reduce_mean(tf.square(tf.math.real(y_train_fft) - tf.math.real(y_pred_fft)))
+    
+    return fft_loss_value
+
+# Convert the training data to TensorFlow constants
+x_train_tensor = tf.constant(x_train, dtype=tf.float32)
+y_train_tensor = tf.constant(y_train, dtype=tf.float32)
+
+# Use Gradient Descent optimizer
+optimizer = tf.optimizers.Adam(learning_rate=0.01)
+
+# Training loop
+for step in range(1000):
+    with tf.GradientTape() as tape:
+        loss = fft_loss()  # Use FFT-based loss
+    
+    # Compute gradients with respect to Fourier coefficients
+    gradients = tape.gradient(loss, [a0, an, bn])
+    
+    # Apply gradients to update Fourier coefficients
+    optimizer.apply_gradients(zip(gradients, [a0, an, bn]))
+    
+    if step % 100 == 0:
+        print(f"Step {step}, FFT Loss: {loss.numpy()}, a0: {a0.numpy()}")
+
+# Final Fourier coefficients
+print(f"Final coefficients - a0: {a0.numpy()}, an: {an.numpy()}, bn: {bn.numpy()}")
+```
+
+### Explanation:
+
+1. **Fourier Series**:
+   - We define the Fourier series as a sum of sines and cosines with learnable coefficients $a_n$ (cosine) and $b_n$ (sine). The series approximates the original signal.
+   
+2. **Optimization Goal**:
+   - We want to find the best values for $a_0$, $a_n$, and $b_n$ such that the Fourier series approximates the given data. This is done by minimizing the difference between the **FFT** of the predicted signal and the **FFT** of the actual signal.
+
+3. **FFT-Based Loss**:
+   - The loss function computes the **FFT** of both the predicted and actual outputs, and minimizes the difference in their **frequency domain representations**.
+
+4. **Training**:
+   - The optimizer (Adam in this case) adjusts the coefficients $a_0$, $a_n$, and $b_n$ over several iterations to minimize the FFT loss.
 
