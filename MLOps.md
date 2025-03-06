@@ -1,3 +1,5 @@
+
+
 # MLFlow 
 
 **MLFlow** is an API that allows you to integrate MLOps principles
@@ -29,14 +31,6 @@ into your projects with minimal changes made to existing code
 5. Removing the Deployed Model  
 - MLFlow provides functionality to delete the model and endpoint.  
 - This prevents unnecessary charges from an active endpoint.  
-
-
-
-
-
-
-
-
 
 
 
