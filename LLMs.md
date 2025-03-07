@@ -1,5 +1,32 @@
 ## B.X. Attention Mechanisms
 
+**Self-attention** is a mechanism in **transformers **that is used to compute more efficient
+input representations by allowing each position in a sequence to interact with and weigh the
+importance of all other positions within the same sequence. 
+
+In self-attention, our goal is to calculate **context vectors** 
+for each element in the input sequence
+(A context vector can be interpreted as an enriched embedding vector). 
+
+A **dot product** is a measure of
+similarity because it quantifies how much two vectors are aligned. 
+
+**scaled dotproduct attention**
+
+In the first step of the self-attention mechanism with trainable weight matrices, we
+compute query (q), key (k), and value (v) vectors for input elements x.
+The query vector $q$ is obtained
+via matrix multiplication between the input $x$ and the weight matrix $W_q$. 
+Similarly, we obtain
+the key and value vectors via matrix multiplication involving the weight matrices $W_k$ and $W_v$. 
+
+
+![image](https://github.com/user-attachments/assets/375cd418-3289-4a14-9e44-9f976ebb137c)
+
+
+
+
+
 
 
 # LLMs
