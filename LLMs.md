@@ -1,49 +1,5 @@
-## B.X. Self-attention mechanism (scaled-dot product attention) 
+# Implementation 
 
-**Self-attention** is a mechanism in **transformers** that is used to compute more efficient
-input representations by allowing each position in a sequence to interact with and weigh the
-importance of all other positions within the same sequence. 
-
-In self-attention, our goal is to calculate **context vectors** 
-for each element in the input sequence
-(A context vector can be interpreted as an enriched embedding vector). 
-
-In the first step of the self-attention mechanism with trainable weight matrices, we
-compute query (q), key (k), and value (v) vectors for input elements x.
-The query vector $q$ is obtained
-via matrix multiplication between the input $x$ and the weight matrix $W_q$. 
-Similarly, we obtain
-the key and value vectors via matrix multiplication involving the weight matrices $W_k$ and $W_v$. 
-
-![image](https://github.com/user-attachments/assets/375cd418-3289-4a14-9e44-9f976ebb137c)
-
-In self-attention, 
-(1) we transform the input vectors in the input matrix $X$ 
-with the three weight matrices, $Wq$, $Wk$, and $Wv$. 
-
-Then, 
-(2) we compute the attention weight matrix based on the
-resulting queries (Q) and keys (K). 
-Using the attention weights and values (V), we then compute the context vectors (Z). 
-(For visual clarity, we focus on a single input text with n tokens in this
-figure, not a batch of multiple inputs. Consequently, the 3D input tensor is simplified to a 2D
-matrix in this context. This approach allows for a more straightforward visualization and
-understanding of the processes involved.)
-
-![image](https://github.com/user-attachments/assets/3abc5a92-4627-40dd-932c-97d5e7be386b)
-
-self-attention involves the trainable weight matrices
-$Wq$, $Wk$, and $Wv$. 
-These matrices transform input data into queries, keys, and
-values, which are crucial components of the attention mechanism.
-As the model is exposed to more data during training, it adjusts these trainable weights. 
-
-
-
-
-
-
-(A **dot product** is a measure of similarity because it quantifies how much two vectors are aligned)
 
 
 
@@ -276,6 +232,57 @@ resulting in input embeddings that are used as input for the main LLM layers
 
 
 ![image](https://github.com/user-attachments/assets/938a6984-9666-4679-8e20-9a5a88896b99)
+
+
+
+
+## B.1. Self-attention mechanism (scaled-dot product attention) 
+
+**Self-attention** is a mechanism in **transformers** that is used to compute more efficient
+input representations by allowing each position in a sequence to interact with and weigh the
+importance of all other positions within the same sequence. 
+
+In self-attention, our goal is to calculate **context vectors** 
+for each element in the input sequence
+(A context vector can be interpreted as an enriched embedding vector). 
+
+In the first step of the self-attention mechanism with trainable weight matrices, we
+compute query (q), key (k), and value (v) vectors for input elements x.
+The query vector $q$ is obtained
+via matrix multiplication between the input $x$ and the weight matrix $W_q$. 
+Similarly, we obtain
+the key and value vectors via matrix multiplication involving the weight matrices $W_k$ and $W_v$. 
+
+![image](https://github.com/user-attachments/assets/375cd418-3289-4a14-9e44-9f976ebb137c)
+
+In self-attention, 
+(1) we transform the input vectors in the input matrix $X$ 
+with the three weight matrices, $Wq$, $Wk$, and $Wv$. 
+
+Then, 
+(2) we compute the attention weight matrix based on the
+resulting queries (Q) and keys (K). 
+Using the attention weights and values (V), we then compute the context vectors (Z). 
+(For visual clarity, we focus on a single input text with n tokens in this
+figure, not a batch of multiple inputs. Consequently, the 3D input tensor is simplified to a 2D
+matrix in this context. This approach allows for a more straightforward visualization and
+understanding of the processes involved.)
+
+![image](https://github.com/user-attachments/assets/3abc5a92-4627-40dd-932c-97d5e7be386b)
+
+self-attention involves the trainable weight matrices
+$Wq$, $Wk$, and $Wv$. 
+These matrices transform input data into queries, keys, and
+values, which are crucial components of the attention mechanism.
+As the model is exposed to more data during training, it adjusts these trainable weights. 
+
+
+
+
+
+
+(A **dot product** is a measure of similarity because it quantifies how much two vectors are aligned)
+
 
 
 
