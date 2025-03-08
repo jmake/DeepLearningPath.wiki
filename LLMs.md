@@ -1,6 +1,38 @@
-# Implementation 
+# Generative Pretrained Transformer Architecture
+
+LLMs, such as GPT, are large deep neural network architectures designed to generate new text one word (or token) at a time. 
+
+Steps : 
+1. input tokenization, embedding, and context vectors, 
+2. masked multi-head attention module, and 
+3. transformer blocks
+
+In a **neural network layer** that is represented by a 2,048x2,048-
+dimensional matrix (or tensor) of weights, 
+each element of this matrix is a
+**parameter** (4,194,304 total). 
+GPT-2 has 1.5 billion parameters and 
+GPT-3 175 billion.
+
+1. **Layer Normalization**. The main idea behind is to adjust the activations
+(outputs) of a neural network layer to have a mean of 0 and a variance of 1,
+also known as **unit variance**. 
+
+(Since layer normalization normalizes each input
+independently of the batch size, it offers more flexibility and stability in these
+scenarios) 
+
+2. GELU 
+in LLMs, several other activation functions are
+employed beyond the traditional ReLU. Two notable examples are GELU
+(Gaussian Error Linear Unit) and SwiGLU (Sigmoid-Weighted Linear Unit)
+
+ReLU is a piecewise linear function that outputs the input directly if it is positive; otherwise, it outputs zero.
+
+GELU is a smooth, non-linear function that approximates ReLU but with a non-zero gradient for negative values
 
 
+3. shortcut connections. 
 
 
 
@@ -235,7 +267,6 @@ resulting in input embeddings that are used as input for the main LLM layers
 
 
 
-
 ## B.1. Self-attention mechanism (scaled-dot product attention) 
 
 **Self-attention** is a mechanism in **transformers** that is used to compute more efficient
@@ -279,11 +310,10 @@ As the model is exposed to more data during training, it adjusts these trainable
 
 
 
-
-
 (A **dot product** is a measure of similarity because it quantifies how much two vectors are aligned)
 
 
+## B.2. multi-head attention mechanism
 
 
 
