@@ -22,8 +22,14 @@ In a **neural network layer** that is represented by a 2,048x2,048-
 dimensional matrix (or tensor) of weights, 
 each element of this matrix is a
 **parameter** (4,194,304 total). 
-GPT-2 has 1.5 billion parameters and 
-GPT-3 175 billion.
+
+GPT-2 has **1.5 billion**? parameters and **GPT-3 175 billion**?.
+For **GPT-2 small**, the memory requirements for the **163 million parameters** ? 
+the odel object, by assuming each parameter is a 32-bit
+float taking up **4 bytes**, is **621.83 MB**, 
+illustrating the relatively large storage capacity required to
+accommodate even relatively small LLMs. 
+
 
 1. **Layer Normalization**. 
 The main idea behind is to adjust the activations
