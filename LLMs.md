@@ -7,6 +7,17 @@ Steps :
 2. masked multi-head attention module, and 
 3. transformer blocks
 
+## Transformer block pieces
+
+An illustration of a transformer block. 
+The bottom of the diagram shows input tokens
+that have been embedded into 768-dimensional vectors. Each row corresponds to one token's
+vector representation. The outputs of the transformer block are vectors of the same dimension as
+the input, which can then be fed into subsequent layers in an LLM
+
+![image](https://github.com/user-attachments/assets/4695b54e-451d-4d2f-920a-07a5a7ce1f74)
+
+
 In a **neural network layer** that is represented by a 2,048x2,048-
 dimensional matrix (or tensor) of weights, 
 each element of this matrix is a
@@ -14,7 +25,8 @@ each element of this matrix is a
 GPT-2 has 1.5 billion parameters and 
 GPT-3 175 billion.
 
-1. **Layer Normalization**. The main idea behind is to adjust the activations
+1. **Layer Normalization**. 
+The main idea behind is to adjust the activations
 (outputs) of a neural network layer to have a mean of 0 and a variance of 1,
 also known as **unit variance**. 
 
@@ -22,8 +34,8 @@ also known as **unit variance**.
 independently of the batch size, it offers more flexibility and stability in these
 scenarios) 
 
-2. GELU 
-in LLMs, several other activation functions are
+2. **GELU activations** in LLMs, 
+several other activation functions are
 employed beyond the traditional ReLU. Two notable examples are GELU
 (Gaussian Error Linear Unit) and SwiGLU (Sigmoid-Weighted Linear Unit)
 
@@ -32,7 +44,39 @@ ReLU is a piecewise linear function that outputs the input directly if it is pos
 GELU is a smooth, non-linear function that approximates ReLU but with a non-zero gradient for negative values
 
 
-3. shortcut connections. 
+3. **feed forward module**
+
+4. **Shortcut connections** 
+are important for overcoming the
+limitations posed by the vanishing gradient problem in deep neural networks.
+
+
+
+## Transformer block
+
+The idea is that the **self-attention mechanism** 
+(in the multi-head attention
+block) 
+_identifies_ and _analyzes_ **relationships between elements** in the inputsequence. 
+
+In contrast, the feed **forward network** _modifies_ the data
+_individually_ at each position. 
+
+
+## GPT model architecture
+
+Flow of data, starting from the bottom, tokenized text is first converted into token
+embeddings, which are then augmented with positional embeddings. This combined information
+forms a tensor that is passed through a series of transformer blocks shown in the center (each
+containing multi-head attention and feed forward neural network layers with dropout and layer
+normalization), which are stacked on top of each other and repeated 12 times.
+
+![image](https://github.com/user-attachments/assets/b818887a-cf86-4701-8b84-62512754ebeb)
+
+
+
+
+
 
 
 
