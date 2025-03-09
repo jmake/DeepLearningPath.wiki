@@ -1,3 +1,16 @@
+# See
+1. https://github.com/openai/gpt-2
+
+2. This is the smallest version of GPT-2, with 124M parameters.
+
+https://huggingface.co/openai-community/gpt2
+
+3. Building a Transformer with PyTorch
+
+https://www.datacamp.com/tutorial/building-a-transformer-with-py-torch
+
+
+
 # Training 
 
 ## backpropagation. 
@@ -26,12 +39,6 @@ model matches the actual distribution of the words in the dataset.
 
 
 
-## Download 
-1. https://github.com/openai/gpt-2
-
-2. This is the smallest version of GPT-2, with 124M parameters.
-
-https://huggingface.co/openai-community/gpt2
 
 
 
